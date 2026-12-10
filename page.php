@@ -23,7 +23,7 @@ while (have_posts()): the_post();
     <?php if ($tpl !== 'thank-you' && $tpl !== 'faq' && $tpl !== 'contact') echo mm_hero_specs_html($tpl, get_the_title()); ?>
   </div>
 </section>
-<?php if ($is_home) echo mm_work_band_html(); ?>
+<?php if ($is_home) echo mmt_work_band_html(); ?>
 <div class="mm-sections">
   <?php echo mm_render($sections); ?>
 </div>

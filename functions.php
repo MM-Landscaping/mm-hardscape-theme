@@ -7,7 +7,7 @@
  */
 defined('ABSPATH') || exit;
 
-define('MM_THEME_VERSION', '1.2.0');
+define( 'MM_THEME_VERSION', '1.2.1' );
 
 require_once get_template_directory() . '/inc/nav.php';
 require_once get_template_directory() . '/inc/shortcodes.php';
@@ -77,7 +77,7 @@ function mm_plate_for(string $tpl, string $title = ''): string {
 }
 
 /** Recent-work band under the home hero: four real jobs, no captions. */
-function mm_work_band_html(): string {
+function mmt_work_band_html(): string {
     $u = get_template_directory_uri() . '/assets/img/photos/';
     $items = [
         ['card-patio', 'Raised paver patio with a stone sitting-wall edge'],
@@ -149,7 +149,7 @@ function mm_render(string $html): string {
     }, $html);
     $html = wpautop($html, false);
     $html = preg_replace_callback('#<div data-mm-keep="(\d+)"></div>#', fn($m) => $keep[(int) $m[1]], $html);
-    $html = mm_fix_proof_lines($html);
+    $html = mmt_fix_proof_lines($html);
     // Markdown links pasted into the editor ("[Read all reviews](/reviews/)") become real links.
     $html = preg_replace('#\[([^\]\n<]{1,80})\]\(((?:/|https?://)[^)\s"<]*)\)#', '<a href="$2">$1</a>', $html);
     // Even spacing around bullet separators ("warranty •Financing").
@@ -161,7 +161,7 @@ function mm_render(string $html): string {
  * The editor merged the proof items into one run of text ("Google reviews5-year workmanship warrantyFinancing").
  * Split them back into separate items wherever one ends and the next begins without a space.
  */
-function mm_fix_proof_lines(string $html): string {
+function mmt_fix_proof_lines(string $html): string {
     return preg_replace_callback('#<p class="mm-proof">([^<]+)</p>#', function ($m) {
         $parts = preg_split('/(?<=[a-z\)])(?=[0-9A-Z])|(?<=HFS)(?=NJ )|\s*[•·]\s*/u', trim($m[1]), -1, PREG_SPLIT_NO_EMPTY);
         if (count($parts) < 2) return $m[0];
@@ -176,9 +176,9 @@ remove_action('wp_head', 'rest_output_link_wp_head');
 
 /**
  * Business contact facts the theme controls. The old mm-core plugin and older page content still carry
- * the previous number and owner name; mm_contact_fixes() rewrites them in every front-end page.
+ * the previous number and owner name; mmt_contact_fixes() rewrites them in every front-end page.
  */
-function mm_contact(): array {
+function mmt_contact(): array {
     return [
         'phone' => '(856) 896-4191', 'phone_tel' => '+18568964191',
         'office' => '(856) 378-6759', 'office_tel' => '+18563786759',
@@ -187,14 +187,14 @@ function mm_contact(): array {
 }
 
 /** Phone link with an optional label and class; replaces mm-core's mm_phone_link() in theme templates. */
-function mm_phone_html(string $label = '', string $class = '', string $which = 'phone'): string {
-    $c = mm_contact();
+function mmt_phone_html(string $label = '', string $class = '', string $which = 'phone'): string {
+    $c = mmt_contact();
     $text = $label !== '' ? $label : $c[$which];
     return sprintf('<a%s href="tel:%s" data-mm-cta="call">%s</a>', $class ? ' class="' . esc_attr($class) . '"' : '', esc_attr($c[$which . '_tel']), esc_html($text));
 }
 
-function mm_contact_fixes(string $html): string {
-    $c = mm_contact();
+function mmt_contact_fixes(string $html): string {
+    $c = mmt_contact();
     $html = preg_replace('#(?:https?://)?tel[:;]\s*\+?1?[\s.\-]*\(?856\)?[\s.\-]*(?:417[\s.\-]*5339|896[\s.\-]*4191)#i', 'tel:' . $c['phone_tel'], $html);
     $html = str_replace(['+18564175339', '+1-856-417-5339', '18564175339'], [$c['phone_tel'], $c['phone_tel'], substr($c['phone_tel'], 1)], $html);
     $html = preg_replace('#(?<![\d+])\(?856\)?[\s.\-–]*417[\s.\-–]*5339#u', $c['phone'], $html);
@@ -204,5 +204,5 @@ function mm_contact_fixes(string $html): string {
 
 add_action('template_redirect', function () {
     if (is_admin() || is_feed() || wp_doing_ajax() || (defined('REST_REQUEST') && REST_REQUEST)) return;
-    ob_start('mm_contact_fixes');
+    ob_start('mmt_contact_fixes');
 }, 0);

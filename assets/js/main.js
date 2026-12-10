@@ -127,7 +127,15 @@
     d.querySelectorAll('.mm-faq').forEach(function (el, i) { add(el, 'up', i); });
     d.querySelectorAll('.mm-footer__grid > *').forEach(function (el, i) { add(el, 'up', i); });
     var io = new IntersectionObserver(function (entries, obs) {
-      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); obs.unobserve(e.target); } });
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var t = e.target;
+        /* A photo is fully clipped before its reveal, and browsers never report a fully clipped element as
+           visible, so photos are watched through their unclipped grid and revealed together. */
+        if (t.__mmKids) t.__mmKids.forEach(function (k) { k.classList.add('is-in'); });
+        else t.classList.add('is-in');
+        obs.unobserve(t);
+      });
     }, { rootMargin: '0px 0px -10% 0px', threshold: 0.1 });
     var vh = window.innerHeight || 0;
     items.forEach(function (it) {
@@ -135,7 +143,11 @@
       if (el.hasAttribute('data-reveal') || el.getBoundingClientRect().top < vh * 0.9) return; // on screen already: no flash
       el.setAttribute('data-reveal', it[1]);
       el.style.setProperty('--i', it[2]);
-      io.observe(el);
+      if (it[1] === 'photo') {
+        var g = el.parentNode;
+        if (!g.__mmKids) { g.__mmKids = []; io.observe(g); }
+        g.__mmKids.push(el);
+      } else io.observe(el);
     });
   }
 
