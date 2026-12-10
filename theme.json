@@ -1,0 +1,67 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "appearanceTools": false,
+    "color": {
+      "custom": false,
+      "defaultPalette": false,
+      "palette": [
+        {
+          "slug": "ink",
+          "name": "Ink",
+          "color": "#102014"
+        },
+        {
+          "slug": "green",
+          "name": "Deep leaf",
+          "color": "#1e5422"
+        },
+        {
+          "slug": "leaf",
+          "name": "Mid leaf",
+          "color": "#3c7a2a"
+        },
+        {
+          "slug": "leaf-light",
+          "name": "Leaf highlight",
+          "color": "#8cc04a"
+        },
+        {
+          "slug": "ground",
+          "name": "Ground",
+          "color": "#f5f5ef"
+        },
+        {
+          "slug": "paper",
+          "name": "Paper",
+          "color": "#fbfbf7"
+        },
+        {
+          "slug": "brick",
+          "name": "Brick",
+          "color": "#9a4f30"
+        }
+      ]
+    },
+    "typography": {
+      "customFontSize": false,
+      "fontFamilies": [
+        {
+          "slug": "display",
+          "name": "Bricolage Grotesque",
+          "fontFamily": "'Bricolage Grotesque', Georgia, serif"
+        },
+        {
+          "slug": "body",
+          "name": "Instrument Sans",
+          "fontFamily": "'Instrument Sans', system-ui, sans-serif"
+        }
+      ]
+    },
+    "layout": {
+      "contentSize": "68ch",
+      "wideSize": "1280px"
+    }
+  }
+}
