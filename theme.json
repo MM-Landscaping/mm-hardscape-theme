@@ -9,38 +9,28 @@
       "palette": [
         {
           "slug": "ink",
-          "name": "Ink",
-          "color": "#102014"
+          "name": "Charcoal",
+          "color": "#22201c"
         },
         {
-          "slug": "green",
-          "name": "Deep leaf",
-          "color": "#1e5422"
+          "slug": "stone",
+          "name": "Limestone",
+          "color": "#f4f0e9"
         },
         {
-          "slug": "leaf",
-          "name": "Mid leaf",
-          "color": "#3c7a2a"
+          "slug": "stone-dark",
+          "name": "Sandstone",
+          "color": "#ebe5db"
         },
         {
-          "slug": "leaf-light",
-          "name": "Leaf highlight",
-          "color": "#8cc04a"
+          "slug": "bronze",
+          "name": "Bronze",
+          "color": "#8a5a2c"
         },
         {
-          "slug": "ground",
-          "name": "Ground",
-          "color": "#f5f5ef"
-        },
-        {
-          "slug": "paper",
-          "name": "Paper",
-          "color": "#fbfbf7"
-        },
-        {
-          "slug": "brick",
-          "name": "Brick",
-          "color": "#9a4f30"
+          "slug": "char",
+          "name": "Night",
+          "color": "#1d1b18"
         }
       ]
     },
@@ -49,13 +39,13 @@
       "fontFamilies": [
         {
           "slug": "display",
-          "name": "Bricolage Grotesque",
-          "fontFamily": "'Bricolage Grotesque', Georgia, serif"
+          "name": "Marcellus",
+          "fontFamily": "'Marcellus', Georgia, serif"
         },
         {
           "slug": "body",
-          "name": "Instrument Sans",
-          "fontFamily": "'Instrument Sans', system-ui, sans-serif"
+          "name": "Hanken Grotesk",
+          "fontFamily": "'Hanken Grotesk', system-ui, sans-serif"
         }
       ]
     },

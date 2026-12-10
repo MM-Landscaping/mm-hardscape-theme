@@ -6,8 +6,9 @@
 defined('ABSPATH') || exit;
 
 add_action('customize_register', function (WP_Customize_Manager $wp) {
-    $wp->add_section('mm_photos', ['title' => 'MM photos', 'priority' => 30, 'description' => 'Replace the drawn paver textures with real project photos. Use landscape photos at least 2400px wide.']);
+    $wp->add_section('mm_photos', ['title' => 'MM photos', 'priority' => 30, 'description' => 'Swap the built-in project photos for others from your media library. Use landscape photos at least 2400px wide.']);
     $slots = [
+        'mm_plate_home' => 'Home page hero photo',
         'mm_plate_basketweave' => 'Default hero photo (patios, most pages)',
         'mm_plate_wall' => 'Retaining wall pages hero',
         'mm_plate_travertine' => 'Pool deck pages hero',

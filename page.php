@@ -1,6 +1,6 @@
 <?php
 /**
- * Every imported page uses this template. The hero (glass card over the material plate or photo)
+ * Every imported page uses this template. The hero (glass card over a project photo)
  * and the sections come from the imported content; the page type sets the hero's scale.
  */
 defined('ABSPATH') || exit;
@@ -23,6 +23,7 @@ while (have_posts()): the_post();
     <?php if ($tpl !== 'thank-you' && $tpl !== 'faq' && $tpl !== 'contact') echo mm_hero_specs_html($tpl, get_the_title()); ?>
   </div>
 </section>
+<?php if ($is_home) echo mm_work_band_html(); ?>
 <div class="mm-sections">
   <?php echo mm_render($sections); ?>
 </div>

@@ -1,14 +1,14 @@
 <?php
 /**
  * [mm_compare]: the 3D design next to the finished job (the site's one authored interaction).
- * Uses Customizer images when set; until then, the linework and paver plates stand in.
+ * Uses Customizer images when set; until then, a linework drawing and a finished MM patio stand in.
  * Keyboard and screen-reader accessible: a real range input drives the clip-path.
  */
 defined('ABSPATH') || exit;
 
 add_shortcode('mm_compare', function () {
     $before = get_theme_mod('mm_compare_before') ? wp_get_attachment_image_url((int) get_theme_mod('mm_compare_before'), 'mm-hero') : get_template_directory_uri() . '/assets/img/plate-blueprint.svg';
-    $after = get_theme_mod('mm_compare_after') ? wp_get_attachment_image_url((int) get_theme_mod('mm_compare_after'), 'mm-hero') : get_template_directory_uri() . '/assets/img/plate-basketweave.svg';
+    $after = get_theme_mod('mm_compare_after') ? wp_get_attachment_image_url((int) get_theme_mod('mm_compare_after'), 'mm-hero') : get_template_directory_uri() . '/assets/img/photos/hero-patio.webp';
     $id = wp_unique_id('mmc');
     return sprintf(
         '<div class="mm-compare" data-mm-compare style="--pos:50%%">

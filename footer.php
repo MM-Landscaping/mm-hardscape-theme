@@ -6,7 +6,7 @@ $areas = function_exists('mm_service_areas') ? mm_service_areas() : [];
 <footer class="mm-footer">
   <div class="mm-wrap mm-footer__grid">
     <div class="mm-footer__brand">
-      <a class="mm-footer__logo" href="<?php echo esc_url(home_url('/')); ?>"><img src="<?php echo esc_url(get_template_directory_uri() . '/assets/img/logo-h112.webp'); ?>" width="294" height="112" alt="MM Landscaping &amp; Hardscaping" loading="lazy"></a>
+      <a class="mm-footer__logo" href="<?php echo esc_url(home_url('/')); ?>"><?php $img = get_template_directory_uri() . '/assets/img/'; ?><picture><source srcset="<?php echo esc_url($img . 'logo-h112.webp'); ?>" type="image/webp"><img src="<?php echo esc_url($img . 'logo-h112.png'); ?>" width="294" height="112" alt="MM Landscaping &amp; Hardscaping" loading="lazy"></picture></a>
       <p><?php echo esc_html($biz['publicLocation']['display'] ?? ''); ?><br>
         <?php echo function_exists('mm_phone_link') ? mm_phone_link() : ''; ?><br>
         <?php echo esc_html($biz['hicLabel'] ?? ''); ?></p>

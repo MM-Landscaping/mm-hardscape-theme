@@ -11,9 +11,8 @@
 <header class="mm-header" data-mm-header>
   <div class="mm-wrap mm-header__row">
     <a class="mm-brand" href="<?php echo esc_url(home_url('/')); ?>" aria-label="Home">
-      <?php if (has_custom_logo()): echo wp_get_attachment_image(get_theme_mod('custom_logo'), 'full', false, ['class' => 'mm-brand__logo', 'alt' => 'MM Landscaping & Hardscaping']); else: $img = get_template_directory_uri() . '/assets/img/'; ?>
-        <picture><source srcset="<?php echo esc_url($img . 'logo-on-dark.webp'); ?>" type="image/webp"><img class="mm-brand__logo" src="<?php echo esc_url($img . 'logo-on-dark.png'); ?>" width="545" height="208" alt="MM Landscaping &amp; Hardscaping"></picture>
-      <?php endif; ?>
+      <?php /* Always the full-colour MM tree: the uploaded site logo is the white version made for dark backgrounds. */ $img = get_template_directory_uri() . '/assets/img/'; ?>
+        <picture><source srcset="<?php echo esc_url($img . 'logo-h112.webp'); ?>" type="image/webp"><img class="mm-brand__logo" src="<?php echo esc_url($img . 'logo-h112.png'); ?>" width="294" height="112" alt="MM Landscaping &amp; Hardscaping"></picture>
     </a>
     <nav class="mm-nav" aria-label="Main" data-mm-nav>
       <?php echo mm_nav_html(); ?>

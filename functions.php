@@ -1,13 +1,13 @@
 <?php
 /**
  * MM Hardscape theme setup.
- * Design system: photographs lead (SVG material plates stand in until owner photos arrive),
- * frosted glass only where it sits over imagery (header on scroll, hero card, mobile bar, closing form),
- * one brand gradient, self-hosted variable fonts, Emil Kowalski motion rules.
+ * Design system v3 "stone and chrome": limestone, charcoal and bronze; real project photographs lead;
+ * frosted glass on the header, hero card and phone bar; chrome headline and logo plate;
+ * liquid-morph main buttons. Self-hosted fonts (Marcellus, Hanken Grotesk). Emil Kowalski motion rules.
  */
 defined('ABSPATH') || exit;
 
-define('MM_THEME_VERSION', '1.0.1');
+define('MM_THEME_VERSION', '1.1.0');
 
 require_once get_template_directory() . '/inc/nav.php';
 require_once get_template_directory() . '/inc/shortcodes.php';
@@ -37,9 +37,9 @@ add_action('wp_enqueue_scripts', function () {
 
 add_action('wp_head', function () {
     $f = get_template_directory_uri() . '/assets/fonts/';
-    printf('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url($f . 'playfair-display-latin-wght-normal.woff2'));
-    printf('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url($f . 'instrument-sans-latin-wght-normal.woff2'));
-    echo '<meta name="theme-color" content="#0b130e">' . "\n";
+    printf('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url($f . 'marcellus-latin-400-normal.woff2'));
+    printf('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url($f . 'hanken-grotesk-latin-wght-normal.woff2'));
+    echo '<meta name="theme-color" content="#f4f0e9">' . "\n";
     if (!has_site_icon()) {
         $i = get_template_directory_uri() . '/assets/img/';
         printf('<link rel="icon" href="%s" sizes="32x32">' . "\n" . '<link rel="icon" href="%s" sizes="192x192">' . "\n" . '<link rel="apple-touch-icon" href="%s">' . "\n", esc_url($i . 'icon-32.png'), esc_url($i . 'icon-192.png'), esc_url($i . 'icon-180.png'));
@@ -60,18 +60,36 @@ add_filter('body_class', function ($c) {
     return $c;
 });
 
-/** The hero plate (material image) per page type. Owner photos replace these via featured image. */
+/** The hero photo per page type: real MM jobs. The Customizer (MM photos) or a featured image overrides them. */
 function mm_plate_for(string $tpl, string $title = ''): string {
     $t = strtolower($title);
     $plate = match (true) {
+        $tpl === 'home' || is_front_page() => 'home',
         str_contains($t, 'pool') => 'travertine',
         str_contains($t, 'wall') => 'wall',
         str_contains($t, 'driveway') || $tpl === 'guide' => 'ashlar',
         default => 'basketweave',
     };
     $custom = get_theme_mod("mm_plate_$plate");
-    if ($custom) return wp_get_attachment_image_url((int) $custom, 'mm-hero') ?: '';
-    return get_template_directory_uri() . "/assets/img/plate-$plate.svg";
+    if ($custom && ($url = wp_get_attachment_image_url((int) $custom, 'mm-hero'))) return $url;
+    $file = ['home' => 'hero-home', 'travertine' => 'hero-pool', 'wall' => 'hero-wall', 'ashlar' => 'hero-terrace', 'basketweave' => 'hero-patio'][$plate];
+    return get_template_directory_uri() . "/assets/img/photos/$file.webp";
+}
+
+/** Recent-work band under the home hero: four real jobs, no captions. */
+function mm_work_band_html(): string {
+    $u = get_template_directory_uri() . '/assets/img/photos/';
+    $items = [
+        ['card-patio', 'Raised paver patio with a stone sitting-wall edge'],
+        ['card-walkway', 'Curved paver walkway with a soldier-course border'],
+        ['card-steps', 'Stone steps and large-format paver landing'],
+        ['card-terrace', 'Large-format paver terrace with channel drain'],
+    ];
+    $li = '';
+    foreach ($items as [$f, $alt]) {
+        $li .= sprintf('<li><img src="%s" alt="%s" width="720" height="960" loading="lazy" decoding="async"></li>', esc_url($u . $f . '.webp'), esc_attr($alt));
+    }
+    return '<section class="mm-work" aria-label="Recent projects"><div class="mm-wrap"><ul class="mm-work__grid">' . $li . '</ul></div></section>';
 }
 
 /** Hero specs card: location + materials (+ a proof line), honest and non-fabricated. */
@@ -118,8 +136,19 @@ function mm_split_content(string $content): array {
     return [trim(str_replace('<!-- mm:hero -->', '', $hero)), trim($rest)];
 }
 
-/** Content is reviewed HTML from the build: render shortcodes without wpautop rewriting it. */
+/**
+ * Render imported content. Pages edited in the WordPress editor lose their <p> tags, which leaves
+ * bare text and links as separate grid rows. wpautop puts the paragraphs back; forms, scripts and
+ * other structured blocks are set aside first so their markup is never rewrapped.
+ */
 function mm_render(string $html): string {
+    $keep = [];
+    $html = preg_replace_callback('#<(form|script|style|svg|template|dl)\b.*?</\1>#is', function ($m) use (&$keep) {
+        $keep[] = $m[0];
+        return "\n<div data-mm-keep=\"" . (count($keep) - 1) . "\"></div>\n";
+    }, $html);
+    $html = wpautop($html, false);
+    $html = preg_replace_callback('#<div data-mm-keep="(\d+)"></div>#', fn($m) => $keep[(int) $m[1]], $html);
     return do_shortcode(shortcode_unautop($html));
 }
 
