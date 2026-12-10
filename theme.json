@@ -9,28 +9,33 @@
       "palette": [
         {
           "slug": "ink",
-          "name": "Charcoal",
-          "color": "#22201c"
+          "name": "Green black",
+          "color": "#142019"
+        },
+        {
+          "slug": "brand",
+          "name": "Deep leaf",
+          "color": "#1f4a2a"
+        },
+        {
+          "slug": "leaf",
+          "name": "Leaf highlight",
+          "color": "#8cc04a"
         },
         {
           "slug": "stone",
-          "name": "Limestone",
-          "color": "#f4f0e9"
+          "name": "Ivory",
+          "color": "#f5f3ec"
         },
         {
-          "slug": "stone-dark",
-          "name": "Sandstone",
-          "color": "#ebe5db"
+          "slug": "sage",
+          "name": "Sage stone",
+          "color": "#eceee3"
         },
         {
-          "slug": "bronze",
-          "name": "Bronze",
-          "color": "#8a5a2c"
-        },
-        {
-          "slug": "char",
-          "name": "Night",
-          "color": "#1d1b18"
+          "slug": "night",
+          "name": "Night green",
+          "color": "#102516"
         }
       ]
     },

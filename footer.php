@@ -6,9 +6,10 @@ $areas = function_exists('mm_service_areas') ? mm_service_areas() : [];
 <footer class="mm-footer">
   <div class="mm-wrap mm-footer__grid">
     <div class="mm-footer__brand">
-      <a class="mm-footer__logo" href="<?php echo esc_url(home_url('/')); ?>"><?php $img = get_template_directory_uri() . '/assets/img/'; ?><picture><source srcset="<?php echo esc_url($img . 'logo-h112.webp'); ?>" type="image/webp"><img src="<?php echo esc_url($img . 'logo-h112.png'); ?>" width="294" height="112" alt="MM Landscaping &amp; Hardscaping" loading="lazy"></picture></a>
+      <a class="mm-footer__logo" href="<?php echo esc_url(home_url('/')); ?>"><?php $img = get_template_directory_uri() . '/assets/img/'; ?><picture><source srcset="<?php echo esc_url($img . 'logo-h112.webp'); ?>" type="image/webp"><img src="<?php echo esc_url($img . 'logo-h112.png'); ?>" width="294" height="112" alt="MM Landscaping &amp; Hardscaping" decoding="async"></picture></a>
       <p><?php echo esc_html($biz['publicLocation']['display'] ?? ''); ?><br>
-        <?php echo function_exists('mm_phone_link') ? mm_phone_link() : ''; ?><br>
+        Call <?php echo mm_phone_html(); ?><br>
+        Office <?php echo mm_phone_html('', '', 'office'); ?><br>
         <?php echo esc_html($biz['hicLabel'] ?? ''); ?></p>
       <p class="mm-footer__proof"><?php echo esc_html(($biz['google']['rating'] ?? '') . ' stars from ' . ($biz['google']['reviewCount'] ?? '') . ' Google reviews'); ?><br><?php echo esc_html($biz['warranty'] ?? ''); ?></p>
       <a class="mm-btn mm-btn--primary" href="<?php echo esc_url(home_url('/free-estimate/')); ?>">Get My Free Estimate</a>
@@ -45,7 +46,7 @@ $areas = function_exists('mm_service_areas') ? mm_service_areas() : [];
   </div>
 </footer>
 <div class="mm-mobilebar" data-mm-mobilebar>
-  <?php echo function_exists('mm_phone_link') ? str_replace('<a ', '<a class="mm-btn mm-btn--ghost" ', mm_phone_link('Call')) : ''; ?>
+  <?php echo mm_phone_html('Call', 'mm-btn mm-btn--ghost'); ?>
   <a class="mm-btn mm-btn--primary" href="<?php echo esc_url(home_url('/free-estimate/')); ?>">Free estimate</a>
 </div>
 <?php wp_footer(); ?>

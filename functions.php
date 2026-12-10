@@ -1,13 +1,13 @@
 <?php
 /**
  * MM Hardscape theme setup.
- * Design system v3 "stone and chrome": limestone, charcoal and bronze; real project photographs lead;
- * frosted glass on the header, hero card and phone bar; glass headline lettering; chrome logo plate;
- * liquid-morph main buttons. Self-hosted fonts (Marcellus, Hanken Grotesk). Emil Kowalski motion rules.
+ * Design system v4 "estate green": logo greens own the brand surfaces, ivory stone carries the reading;
+ * real project photographs; frosted glass on the header, hero card and phone bar; glass headline lettering;
+ * liquid-morph main buttons; scroll reveals. Self-hosted fonts (Marcellus, Hanken Grotesk). Emil Kowalski motion rules.
  */
 defined('ABSPATH') || exit;
 
-define('MM_THEME_VERSION', '1.1.1');
+define('MM_THEME_VERSION', '1.2.0');
 
 require_once get_template_directory() . '/inc/nav.php';
 require_once get_template_directory() . '/inc/shortcodes.php';
@@ -39,7 +39,7 @@ add_action('wp_head', function () {
     $f = get_template_directory_uri() . '/assets/fonts/';
     printf('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url($f . 'marcellus-latin-400-normal.woff2'));
     printf('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url($f . 'hanken-grotesk-latin-wght-normal.woff2'));
-    echo '<meta name="theme-color" content="#f4f0e9">' . "\n";
+    echo '<meta name="theme-color" content="#f5f3ec">' . "\n";
     if (!has_site_icon()) {
         $i = get_template_directory_uri() . '/assets/img/';
         printf('<link rel="icon" href="%s" sizes="32x32">' . "\n" . '<link rel="icon" href="%s" sizes="192x192">' . "\n" . '<link rel="apple-touch-icon" href="%s">' . "\n", esc_url($i . 'icon-32.png'), esc_url($i . 'icon-192.png'), esc_url($i . 'icon-180.png'));
@@ -173,3 +173,36 @@ function mm_fix_proof_lines(string $html): string {
 add_filter('show_admin_bar', fn($show) => $show && !isset($_GET['mm_preview']));
 remove_action('wp_head', 'wp_oembed_add_discovery_links');
 remove_action('wp_head', 'rest_output_link_wp_head');
+
+/**
+ * Business contact facts the theme controls. The old mm-core plugin and older page content still carry
+ * the previous number and owner name; mm_contact_fixes() rewrites them in every front-end page.
+ */
+function mm_contact(): array {
+    return [
+        'phone' => '(856) 896-4191', 'phone_tel' => '+18568964191',
+        'office' => '(856) 378-6759', 'office_tel' => '+18563786759',
+        'owner' => 'Melicas',
+    ];
+}
+
+/** Phone link with an optional label and class; replaces mm-core's mm_phone_link() in theme templates. */
+function mm_phone_html(string $label = '', string $class = '', string $which = 'phone'): string {
+    $c = mm_contact();
+    $text = $label !== '' ? $label : $c[$which];
+    return sprintf('<a%s href="tel:%s" data-mm-cta="call">%s</a>', $class ? ' class="' . esc_attr($class) . '"' : '', esc_attr($c[$which . '_tel']), esc_html($text));
+}
+
+function mm_contact_fixes(string $html): string {
+    $c = mm_contact();
+    $html = preg_replace('#(?:https?://)?tel[:;]\s*\+?1?[\s.\-]*\(?856\)?[\s.\-]*(?:417[\s.\-]*5339|896[\s.\-]*4191)#i', 'tel:' . $c['phone_tel'], $html);
+    $html = str_replace(['+18564175339', '+1-856-417-5339', '18564175339'], [$c['phone_tel'], $c['phone_tel'], substr($c['phone_tel'], 1)], $html);
+    $html = preg_replace('#(?<![\d+])\(?856\)?[\s.\-–]*417[\s.\-–]*5339#u', $c['phone'], $html);
+    $html = preg_replace('#(?<![\d+])\(?856\)?[\s.\-–]*896[\s.\-–]*4191#u', $c['phone'], $html);
+    return str_replace('Elimided', $c['owner'], $html);
+}
+
+add_action('template_redirect', function () {
+    if (is_admin() || is_feed() || wp_doing_ajax() || (defined('REST_REQUEST') && REST_REQUEST)) return;
+    ob_start('mm_contact_fixes');
+}, 0);

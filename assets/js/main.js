@@ -112,21 +112,31 @@
   /* Motion gate: honour the OS setting */
   var motionOK = !window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* Scroll reveal (ui-ux-pro-max preset: subtle fade + rise, play once). Content stays visible without JS. */
+  /* Scroll reveal, played once per element. Headings rise and draw their rule, section content rises in a
+     short stagger, project photos unveil from the bottom. Elements already on screen are left alone,
+     and without JS (or with reduced motion) everything simply shows. */
   if (motionOK && 'IntersectionObserver' in window) {
-    var targets = [];
-    d.querySelectorAll('.mm-sec').forEach(function (s) { targets.push(s); });
-    if (targets.length) {
-      var io = new IntersectionObserver(function (entries, obs) {
-        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); obs.unobserve(e.target); } });
-      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-      targets.forEach(function (el) {
-        var r = el.getBoundingClientRect();
-        if (r.top < (window.innerHeight || 0) * 0.92) { el.classList.add('is-in'); return; } // already on screen: no flash
-        el.setAttribute('data-reveal', '');
-        io.observe(el);
-      });
-    }
+    var items = [];
+    var add = function (el, kind, i) { items.push([el, kind, Math.min(i || 0, 6)]); };
+    d.querySelectorAll('.mm-sec').forEach(function (s) {
+      var n = 0;
+      Array.prototype.forEach.call(s.children, function (c) { if (c.tagName === 'H2') add(c, 'title'); else add(c, 'up', n++); });
+    });
+    d.querySelectorAll('.mm-work__grid > li').forEach(function (el, i) { add(el, 'photo', i); });
+    d.querySelectorAll('.mm-trust li').forEach(function (el, i) { add(el, 'up', i); });
+    d.querySelectorAll('.mm-faq').forEach(function (el, i) { add(el, 'up', i); });
+    d.querySelectorAll('.mm-footer__grid > *').forEach(function (el, i) { add(el, 'up', i); });
+    var io = new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); obs.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.1 });
+    var vh = window.innerHeight || 0;
+    items.forEach(function (it) {
+      var el = it[0];
+      if (el.hasAttribute('data-reveal') || el.getBoundingClientRect().top < vh * 0.9) return; // on screen already: no flash
+      el.setAttribute('data-reveal', it[1]);
+      el.style.setProperty('--i', it[2]);
+      io.observe(el);
+    });
   }
 
   /* Subtle hero parallax: background media only, fine pointer, motion allowed. Cheap rAF, transform only. */

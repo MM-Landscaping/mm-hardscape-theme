@@ -17,7 +17,7 @@
     <nav class="mm-nav" aria-label="Main" data-mm-nav>
       <?php echo mm_nav_html(); ?>
       <div class="mm-nav__ctas">
-        <?php echo function_exists('mm_phone_link') ? str_replace('<a ', '<a class="mm-btn mm-btn--ghost mm-btn--sm" ', mm_phone_link()) : ''; ?>
+        <?php echo mm_phone_html('', 'mm-btn mm-btn--ghost mm-btn--sm'); ?>
         <a class="mm-btn mm-btn--primary mm-btn--sm" href="<?php echo esc_url(home_url('/free-estimate/')); ?>">Free estimate</a>
       </div>
     </nav>

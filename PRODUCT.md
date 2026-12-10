@@ -16,7 +16,7 @@ Turn a local search or social visit into a free-estimate request. Success is a s
 A small, owner-run hardscape contractor that designs the job in 3D before breaking ground, builds with Belgard materials, and stands behind the work for five years. Higher craft and a calmer buying experience than the typical truck-and-lettering competitor.
 
 ## Operating Context
-Monroeville, NJ. Phone (856) 417-5339. NJ HIC #13VH13149600. 4.8 stars from 18 Google reviews. 5-year workmanship warranty. Financing through HFS. Belgard Authorized Contractor.
+Monroeville, NJ. Owner: Melicas. Phone (856) 896-4191, office (856) 378-6759. NJ HIC #13VH13149600. 4.8 stars from 18 Google reviews. 5-year workmanship warranty. Financing through HFS. Belgard Authorized Contractor.
 
 ## Capabilities and Constraints
 - All copy, forms (`data-mm-form`, Contact Form 7), tracking events (`mmPage`, `mm:step2`), shortcodes (`[mm_compare]`), schema and SEO fixes stay untouched.
@@ -24,7 +24,8 @@ Monroeville, NJ. Phone (856) 417-5339. NJ HIC #13VH13149600. 4.8 stars from 18 G
 - Photos come from the real project library. Nothing invented: no fake testimonials, awards or numbers.
 
 ## Brand Commitments
-- Full visual rebrand of the existing site, user-approved: premium natural stone (warm limestone and charcoal, bronze accents, large project photography, quiet high-end feel).
+- Full visual rebrand, user-approved: clean, luxury, following the logo's colours with deep leaf green as the main colour; ivory stone for reading; large project photography.
+- Effects the owner asked for: frosted glass (header, hero card, phone bar), glass lettering on main headings (chrome headline rejected), liquid-morph primary buttons, scroll-in animations.
 - Keep the MM tree logo exactly as drawn; present it better (clean light and dark versions, no white box in the footer).
 - Real job photos on hero, cards and galleries.
 
