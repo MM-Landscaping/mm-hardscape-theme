@@ -2,12 +2,12 @@
 /**
  * MM Hardscape theme setup.
  * Design system v3 "stone and chrome": limestone, charcoal and bronze; real project photographs lead;
- * frosted glass on the header, hero card and phone bar; chrome headline and logo plate;
+ * frosted glass on the header, hero card and phone bar; glass headline lettering; chrome logo plate;
  * liquid-morph main buttons. Self-hosted fonts (Marcellus, Hanken Grotesk). Emil Kowalski motion rules.
  */
 defined('ABSPATH') || exit;
 
-define('MM_THEME_VERSION', '1.1.0');
+define('MM_THEME_VERSION', '1.1.1');
 
 require_once get_template_directory() . '/inc/nav.php';
 require_once get_template_directory() . '/inc/shortcodes.php';
@@ -149,7 +149,24 @@ function mm_render(string $html): string {
     }, $html);
     $html = wpautop($html, false);
     $html = preg_replace_callback('#<div data-mm-keep="(\d+)"></div>#', fn($m) => $keep[(int) $m[1]], $html);
+    $html = mm_fix_proof_lines($html);
+    // Markdown links pasted into the editor ("[Read all reviews](/reviews/)") become real links.
+    $html = preg_replace('#\[([^\]\n<]{1,80})\]\(((?:/|https?://)[^)\s"<]*)\)#', '<a href="$2">$1</a>', $html);
+    // Even spacing around bullet separators ("warranty •Financing").
+    $html = preg_replace('/[ \t]*•[ \t]*/u', ' • ', $html);
     return do_shortcode(shortcode_unautop($html));
+}
+
+/**
+ * The editor merged the proof items into one run of text ("Google reviews5-year workmanship warrantyFinancing").
+ * Split them back into separate items wherever one ends and the next begins without a space.
+ */
+function mm_fix_proof_lines(string $html): string {
+    return preg_replace_callback('#<p class="mm-proof">([^<]+)</p>#', function ($m) {
+        $parts = preg_split('/(?<=[a-z\)])(?=[0-9A-Z])|(?<=HFS)(?=NJ )|\s*[•·]\s*/u', trim($m[1]), -1, PREG_SPLIT_NO_EMPTY);
+        if (count($parts) < 2) return $m[0];
+        return '<p class="mm-proof">' . implode('', array_map(fn($t) => '<span>' . trim($t) . '</span>', $parts)) . '</p>';
+    }, $html);
 }
 
 /** Clean up the front end. */
