@@ -7,7 +7,7 @@
  */
 defined('ABSPATH') || exit;
 
-define( 'MM_THEME_VERSION', '1.2.1' );
+define( 'MM_THEME_VERSION', '1.2.2' );
 
 require_once get_template_directory() . '/inc/nav.php';
 require_once get_template_directory() . '/inc/shortcodes.php';
